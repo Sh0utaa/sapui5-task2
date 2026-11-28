@@ -8,7 +8,7 @@ sap.ui.define([
 ], (BaseController, JSONModel, MessageToast, MessageBox, Filter, FilterOperator) => {
     "use strict";
 
-    return BaseController.extend("project1.controller.Products.v2", {
+    return BaseController.extend("project1.controller.ProductsV2", {
 
         onInit() {
             const oModel = new JSONModel();
@@ -43,14 +43,15 @@ sap.ui.define([
             
             this.oProductDialog.setTitle(this.getText(oButtonContext ? "editRecordTitle" : "addRecordTitle"));
 
-            this.oProductDialog.setBindingContext(oContext, "odatav2");
+            this.oProductDialog.setModel(oModel, "product");
+            this.oProductDialog.setBindingContext(oContext, "product");
 
             this.oProductDialog.open();
         },
 
         async onProductDialogBeforeClose() {
             const oModel = this.getModel("odatav2");
-            const oContext = this.oProductDialog.getBindingContext("odatav2");
+            const oContext = this.oProductDialog.getBindingContext("product");
 
             if(oContext) {
                 await oModel.resetChanges([oContext.getPath()]);
@@ -63,7 +64,7 @@ sap.ui.define([
 
         onSaveProduct() {
             const oModel = this.getModel("odatav2");
-            const oContext = this.oProductDialog.getBindingContext("odatav2");
+            const oContext = this.oProductDialog.getBindingContext("product");
 
             const oFormData = oContext.getObject();
 
