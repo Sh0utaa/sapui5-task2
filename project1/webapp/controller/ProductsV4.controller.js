@@ -9,10 +9,14 @@ sap.ui.define([
     return BaseController.extend("project1.controller.ProductsV4", {
 
         _createProductContext() {
-            const oContext = this.byId("odatav4-table").getBinding("items").create({}, undefined, true);
+            const oContext = this._oCreateBinding.create();
 
-            // without catching the promise it throws an error everytime i call resetChanges
-            oContext.created().catch(() => {});
+            // doesn't display cancelation related errors
+            oContext.created().catch((oError) => {
+                if(oError.canceled) return;
+
+                console.error(oError);
+            });
 
             return oContext;
         },
@@ -25,6 +29,8 @@ sap.ui.define([
             }
 
             const oModel = this.getModel("odatav4");
+            this._oCreateBinding = oModel.bindList("/Products", null, [], [], { $$updateGroupId: "productsGroup"});
+
             const oContext = this._createProductContext();
 
             this.oProductDialog.setModel(oModel, "product");
@@ -34,9 +40,8 @@ sap.ui.define([
         },
 
         onProductDialogBeforeClose() {
-            const oBinding = this.byId("odatav4-table").getBinding("items");
-            if (oBinding.hasPendingChanges()) {
-                oBinding.resetChanges();
+            if (this._oCreateBinding.hasPendingChanges()) {
+                this._oCreateBinding.resetChanges();
             }
         },
 
