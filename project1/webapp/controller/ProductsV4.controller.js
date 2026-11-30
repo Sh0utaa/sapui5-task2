@@ -8,8 +8,8 @@ sap.ui.define([
 
     return BaseController.extend("project1.controller.ProductsV4", {
 
-        _createProductContext() {
-            const oContext = this._oCreateBinding.create();
+        _createProductContext(oListBinding) {
+            const oContext = oListBinding.create();
 
             // doesn't display cancelation related errors
             oContext.created().catch((oError) => {
@@ -31,7 +31,7 @@ sap.ui.define([
             const oModel = this.getModel("odatav4");
             this._oCreateBinding = oModel.bindList("/Products", null, [], [], { $$updateGroupId: "productsGroup"});
 
-            const oContext = this._createProductContext();
+            const oContext = this._createProductContext(this._oCreateBinding);
 
             this.oProductDialog.setModel(oModel, "product");
             this.oProductDialog.setBindingContext(oContext, "product");
@@ -43,6 +43,12 @@ sap.ui.define([
             if (this._oCreateBinding.hasPendingChanges()) {
                 this._oCreateBinding.resetChanges();
             }
+        },
+
+        onProductDialogAfterClose() {
+            this.oProductDialog.setBindingContext(null, "product");
+            this._oCreateBinding?.destroy();
+            this._oCreateBinding = null;
         },
 
         onCancelProduct() {
@@ -61,12 +67,13 @@ sap.ui.define([
             try {
                 await oModel.submitBatch("productsGroup");
                 MessageToast.show(this.getText("productCreateSuccess"));
+
+                oTableBinding.refresh();
             } catch (oError) {
                 MessageBox.error(this.getText("productsCreateError"));
                 console.error(oError);
             }
 
-            oTableBinding.refresh();
             this.onCancelProduct();
         },
 

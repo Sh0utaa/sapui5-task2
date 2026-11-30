@@ -59,6 +59,10 @@ sap.ui.define([
             }
         },
 
+        onProductDialogAfterClose() {
+            // method not needed in this Controller (v4 specific)
+        },
+
         onCancelProduct() {
             this.oProductDialog.close();
         },
