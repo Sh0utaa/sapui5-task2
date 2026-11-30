@@ -52,6 +52,7 @@ sap.ui.define([
         async onSaveProduct() {
             const oModel = this.getModel("odatav4");
             const oContext = this.oProductDialog.getBindingContext("product");
+            const oTableBinding = this.byId("odatav4-table").getBinding("items");
 
             const oFormData = oContext.getObject();
 
@@ -60,12 +61,12 @@ sap.ui.define([
             try {
                 await oModel.submitBatch("productsGroup");
                 MessageToast.show(this.getText("productCreateSuccess"));
-
             } catch (oError) {
                 MessageBox.error(this.getText("productsCreateError"));
                 console.error(oError);
             }
 
+            oTableBinding.refresh();
             this.onCancelProduct();
         },
 
