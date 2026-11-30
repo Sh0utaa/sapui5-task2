@@ -13,7 +13,7 @@
         }">
         <headerToolbar>
             <Toolbar>
-                <Button text="{i18n>addRecord}" press="showProductDialog" />
+                <Button text="{i18n>addRecord}" press="onCreateProduct" />
                 <Button text="{i18n>productDelete}" press="onDeleteProduct" />
             </Toolbar>
         </headerToolbar>
@@ -25,6 +25,7 @@
             <Column><Text text="{i18n>productDiscontinuedDate}" /></Column>
             <Column><Text text="{i18n>productRating}" /></Column>
             <Column><Text text="{i18n>productPrice}" /></Column>
+            <Column><Text text="{i18n>editRecordTitle}" /></Column>
         </columns>
         <items>
             <ColumnListItem >
@@ -36,6 +37,7 @@
                     <Text text="{path: 'odatav4>DiscontinuedDate', type: 'sap.ui.model.odata.type.DateTimeOffset', constraints: {precision: 3}}" />
                     <Text text="{odatav4>Rating}" />
                     <Text text="{odatav4>Price}" />
+                    <Button text="{i18n>productEdit}" press=".onEditProduct" />
                 </cells>
             </ColumnListItem>
         </items>

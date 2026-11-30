@@ -21,7 +21,7 @@ sap.ui.define([
             return oContext;
         },
 
-        async showProductDialog() {
+        async onCreateProduct() {
             if(this.oProductDialog === undefined || this.oProductDialog === null) {
                 this.oProductDialog = await this.loadFragment({
                     name: "project1.view.fragments.ProductDialog"
@@ -39,8 +39,24 @@ sap.ui.define([
             this.oProductDialog.open();
         },
 
+        async onEditProduct(oEvent) {
+            if(this.oProductDialog === undefined || this.oProductDialog === null) {
+                this.oProductDialog = await this.loadFragment({
+                    name: "project1.view.fragments.ProductDialog"
+                });
+            }
+
+            const oModel = this.getModel("odatav4");
+            const oContext = oEvent.getSource().getBindingContext("odatav4");
+
+            this.oProductDialog.setModel(oModel, "product");
+            this.oProductDialog.setBindingContext(oContext, "product");
+
+            this.oProductDialog.open();
+        },
+
         onProductDialogBeforeClose() {
-            if (this._oCreateBinding.hasPendingChanges()) {
+            if (this._oCreateBinding && this._oCreateBinding.hasPendingChanges()) {
                 this._oCreateBinding.resetChanges();
             }
         },
