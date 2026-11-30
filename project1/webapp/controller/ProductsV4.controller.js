@@ -1,8 +1,9 @@
 sap.ui.define([
     "project1/controller/BaseController",
+    "project1/utils/FormValidator",
     "sap/m/MessageToast",
     "sap/m/MessageBox"
-], (BaseController, MessageToast, MessageBox) => {
+], (BaseController, FormValidator, MessageToast, MessageBox) => {
     "use strict";
 
     return BaseController.extend("project1.controller.ProductsV4", {
@@ -45,6 +46,11 @@ sap.ui.define([
 
         async onSaveProduct() {
             const oModel = this.getModel("odatav4");
+            const oContext = this.oProductDialog.getBindingContext("product");
+
+            const oFormData = oContext.getObject();
+
+            if(!FormValidator.validateFormData(oFormData, this)) return;
 
             try {
                 await oModel.submitBatch("productsGroup");
