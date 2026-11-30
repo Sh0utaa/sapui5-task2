@@ -36,6 +36,8 @@ sap.ui.define([
             this.oProductDialog.setModel(oModel, "product");
             this.oProductDialog.setBindingContext(oContext, "product");
 
+            this.oProductDialog.setTitle(this.getText("addRecordTitle"));
+
             this.oProductDialog.open();
         },
 
@@ -49,8 +51,11 @@ sap.ui.define([
             const oModel = this.getModel("odatav4");
             const oContext = oEvent.getSource().getBindingContext("odatav4");
 
+            this.oProductDialog.setTitle(this.getText("editRecordTitle"));
+
             this.oProductDialog.setModel(oModel, "product");
             this.oProductDialog.setBindingContext(oContext, "product");
+
 
             this.oProductDialog.open();
         },
