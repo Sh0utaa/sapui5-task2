@@ -8,7 +8,7 @@ sap.ui.define([
     return BaseController.extend("project1.controller.ProductsV4", {
 
         _createProductContext() {
-            const oContext = this.byId("odatav4-table").getBinding("items").create();
+            const oContext = this.byId("odatav4-table").getBinding("items").create({}, undefined, true);
 
             // without catching the promise it throws an error everytime i call resetChanges
             oContext.created().catch(() => {});
@@ -34,7 +34,9 @@ sap.ui.define([
 
         onProductDialogBeforeClose() {
             const oBinding = this.byId("odatav4-table").getBinding("items");
-            oBinding.resetChanges("productsGroup");
+            if (oBinding.hasPendingChanges()) {
+                oBinding.resetChanges();
+            }
         },
 
         onCancelProduct() {
@@ -42,16 +44,36 @@ sap.ui.define([
         },
 
         async onSaveProduct() {
+            const oModel = this.getModel("odatav4");
+
             try {
-                this.getModel("odatav4").submitBatch("productsGroup");
+                await oModel.submitBatch("productsGroup");
                 MessageToast.show(this.getText("productCreateSuccess"));
+
             } catch (oError) {
                 MessageBox.error(this.getText("productsCreateError"));
                 console.error(oError);
             }
 
             this.onCancelProduct();
-        }
+        },
 
+        async onDeleteProduct() {
+            const oTable = this.byId("odatav4-table");
+            const aSelectedContexts = oTable.getSelectedContexts();
+
+            if(aSelectedContexts.length === 0) {
+                MessageBox.error(this.getText("productsDeleteNoSelection"));
+                return;
+            }
+
+            try {
+                await Promise.all(aSelectedContexts.map((oContext) => oContext.delete("$auto")));
+                MessageToast.show(this.getText("productsDeleteSuccess"));
+            } catch (oError) {
+                MessageBox.error(this.getText("productsDeleteError"));
+                console.error(oError);
+            }
+        }
     });
 });

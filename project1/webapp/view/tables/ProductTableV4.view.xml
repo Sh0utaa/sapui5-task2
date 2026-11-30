@@ -14,6 +14,7 @@
         <headerToolbar>
             <Toolbar>
                 <Button text="{i18n>addRecord}" press="showProductDialog" />
+                <Button text="{i18n>productDelete}" press="onDeleteProduct" />
             </Toolbar>
         </headerToolbar>
         <columns>
