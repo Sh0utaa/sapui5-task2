@@ -2,7 +2,15 @@
     controllerName="project1.controller.ProductsV4"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
-    <Table id="odatav4-table" mode="MultiSelect" items="{odatav4>/Products}" >
+    <Table 
+        id="odatav4-table" 
+        mode="MultiSelect" 
+        items="{
+            path: 'odatav4>/Products',
+            parameters: {
+                $$updateGroupId : 'productsGroup'
+            }
+        }">
         <headerToolbar>
             <Toolbar>
                 <Button text="{i18n>addRecord}" press="showProductDialog" />

@@ -1,9 +1,20 @@
 sap.ui.define([
-    "project1/controller/BaseController"
-], (BaseController) => {
+    "project1/controller/BaseController",
+    "sap/m/MessageToast",
+    "sap/m/MessageBox"
+], (BaseController, MessageToast, MessageBox) => {
     "use strict";
 
     return BaseController.extend("project1.controller.ProductsV4", {
+
+        _createProductContext() {
+            const oContext = this.byId("odatav4-table").getBinding("items").create();
+
+            // without catching the promise it throws an error everytime i call resetChanges
+            oContext.created().catch(() => {});
+
+            return oContext;
+        },
 
         async showProductDialog() {
             if(this.oProductDialog === undefined || this.oProductDialog === null) {
@@ -11,12 +22,9 @@ sap.ui.define([
                     name: "project1.view.fragments.ProductDialog"
                 });
             }
-            
-            const oModel = this.getModel("odatav4");
-            const oTable = this.byId("odatav4-table");
-            const oBinding = oTable.getBinding("items");
 
-            const oContext = oBinding.create();
+            const oModel = this.getModel("odatav4");
+            const oContext = this._createProductContext();
 
             this.oProductDialog.setModel(oModel, "product");
             this.oProductDialog.setBindingContext(oContext, "product");
@@ -24,17 +32,25 @@ sap.ui.define([
             this.oProductDialog.open();
         },
 
-        async onProductDialogBeforeClose() {
-            const oModel = this.getModel("odatav4");
-            const oContext = this.oProductDialog.getBindingContext("product");
-
-            if(oContext) {
-                await oModel.resetChanges([oContext.getPath()]);
-            }
+        onProductDialogBeforeClose() {
+            const oBinding = this.byId("odatav4-table").getBinding("items");
+            oBinding.resetChanges("productsGroup");
         },
 
         onCancelProduct() {
             this.oProductDialog.close();
+        },
+
+        async onSaveProduct() {
+            try {
+                this.getModel("odatav4").submitBatch("productsGroup");
+                MessageToast.show(this.getText("productCreateSuccess"));
+            } catch (oError) {
+                MessageBox.error(this.getText("productsCreateError"));
+                console.error(oError);
+            }
+
+            this.onCancelProduct();
         }
 
     });
