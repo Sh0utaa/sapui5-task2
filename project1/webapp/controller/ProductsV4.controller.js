@@ -87,10 +87,18 @@ sap.ui.define([
             try {
                 await Promise.all(aSelectedContexts.map((oContext) => oContext.delete("$auto")));
                 MessageToast.show(this.getText("productsDeleteSuccess"));
+                oTable.removeSelections(true);
             } catch (oError) {
                 MessageBox.error(this.getText("productsDeleteError"));
                 console.error(oError);
             }
+        },
+
+        onSelectionChange() {
+            const oTable = this.byId("odatav4-table");
+            const bHasSelectedItems = oTable.getSelectedItems().length > 0;
+  
+            oTable.getModel("oTableModel").setProperty("/hasSelected", bHasSelectedItems);
         }
     });
 });
