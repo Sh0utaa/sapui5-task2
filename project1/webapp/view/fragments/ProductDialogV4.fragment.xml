@@ -1,0 +1,66 @@
+<Dialog 
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    title="{= ${view>/mode} === 'edit' ? ${i18n>editRecordTitle} : ${i18n>addRecordTitle} }"
+    beforeClose=".onProductDialogBeforeClose" 
+    contentWidth="28rem">
+    <content>
+        <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+            <Label text="{i18n>productName}" />
+            <Input
+                id="name-o4"
+                value="{product>Name}"
+                placeholder="{i18n>productNamePlaceholder}"
+                required="true" />
+
+            <Label text="{i18n>productDescription}" />
+            <Input
+                id="description-o4"
+                value="{product>Description}"
+                placeholder="{i18n>productDescriptionPlaceholder}"
+                required="true" />
+
+            <Label text="{i18n>productReleaseDate}" />
+            <DatePicker
+                id="releaseDate-o4"
+                value="{
+                    path: 'product>ReleaseDate',
+                    type: 'sap.ui.model.odata.type.DateTimeOffset',
+                    formatOptions: { pattern: 'MMM d, y', style: 'medium' },
+                    constraints: { V4: true, precision: 3 }
+                }"
+                placeholder="{i18n>productReleaseDatePlaceholder}"
+                required="true" />
+
+            <Label text="{i18n>productDiscontinuedDate}" />
+            <DatePicker
+                id="discontinuedDate-o4"
+                value="{
+                    path: 'product>DiscontinuedDate',
+                    type: 'sap.ui.model.odata.type.DateTimeOffset',
+                    formatOptions: { pattern: 'MMM d, y', style: 'short' },
+                    constraints: { V4: true, precision: 3 }
+                }"
+                placeholder="{i18n>productDiscontinuedDatePlaceholder}"
+                required="true" />
+
+            <Label text="{i18n>productRating}" />
+            <Input
+                id="rating-o4"
+                value="{path: 'product>Rating', type: 'sap.ui.model.type.Integer'}"
+                placeholder="{i18n>productRatingPlaceholder}"
+                required="true" />
+
+            <Label text="{i18n>productPrice}" />
+            <Input
+                id="price-o4"
+                value="{path: 'product>Price', type: 'sap.ui.model.type.Float'}"
+                placeholder="{i18n>productPricePlaceholder}"
+                required="true" />
+        </f:SimpleForm>
+    </content>
+    <buttons>
+        <Button text="{i18n>save}" type="Emphasized" press=".onSaveProduct" />
+        <Button text="{i18n>cancel}" press=".onCancelProduct" />
+    </buttons>
+</Dialog>

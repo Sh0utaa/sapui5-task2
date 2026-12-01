@@ -2,10 +2,20 @@
     controllerName="project1.controller.ProductsV4"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
-    <Table id="odatav4-table" mode="MultiSelect" items="{odatav4>/Products}" selectionChange=".onSelectionChange" >
+    <Table 
+        id="odatav4-table" 
+        mode="MultiSelect" 
+        selectionChange=".onSelectionChange"
+        items="{
+            path: 'odatav4>/Products',
+            parameters: {
+                $$updateGroupId : 'productsGroup'
+            }
+        }">
         <headerToolbar>
             <Toolbar>
-                <Button text="{i18n>productDelete}" press="onDeleteProduct" enabled="{oTableModel>/hasSelected}" />
+                <Button text="{i18n>addRecord}" press="onCreateProduct" />
+                <Button text="{i18n>productDelete}" press="onDeleteProduct" enabled="{view>/hasSelected}" />
             </Toolbar>
         </headerToolbar>
         <columns>
@@ -16,6 +26,7 @@
             <Column><Text text="{i18n>productDiscontinuedDate}" /></Column>
             <Column><Text text="{i18n>productRating}" /></Column>
             <Column><Text text="{i18n>productPrice}" /></Column>
+            <Column><Text text="{i18n>editRecordTitle}" /></Column>
         </columns>
         <items>
             <ColumnListItem >
@@ -27,6 +38,7 @@
                     <Text text="{path: 'odatav4>DiscontinuedDate', type: 'sap.ui.model.odata.type.DateTimeOffset', constraints: {precision: 3}}" />
                     <Text text="{odatav4>Rating}" />
                     <Text text="{odatav4>Price}" />
+                    <Button text="{i18n>productEdit}" press=".onEditProduct" />
                 </cells>
             </ColumnListItem>
         </items>

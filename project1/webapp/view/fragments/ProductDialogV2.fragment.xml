@@ -3,43 +3,43 @@
         <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
             <Label text="{i18n>productName}" />
             <Input
-                id="o2Name"
-                value="{odatav2>Name}"
+                id="name-o2"
+                value="{product>Name}"
                 placeholder="{i18n>productNamePlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productDescription}" />
             <Input
-                id="o2Description"
-                value="{odatav2>Description}"
+                id="description-o2"
+                value="{product>Description}"
                 placeholder="{i18n>productDescriptionPlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productReleaseDate}" />
             <DatePicker
-                id="o2ReleaseDate"
-                dateValue='{odatav2>ReleaseDate}'
+                id="releaseDate-o2"
+                dateValue='{product>ReleaseDate}'
                 placeholder="{i18n>productReleaseDatePlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productDiscontinuedDate}" />
             <DatePicker
-                id="o2DiscontinuedDate"
-                dateValue="{odatav2>DiscontinuedDate}"
+                id="discontinuedDate-o2"
+                dateValue="{product>DiscontinuedDate}"
                 placeholder="{i18n>productDiscontinuedDatePlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productRating}" />
             <Input
-                id="o2ProductRating"
-                value="{path: 'odatav2>Rating', type: 'sap.ui.model.type.Integer'}"
+                id="rating-o2"
+                value="{path: 'product>Rating', type: 'sap.ui.model.type.Integer'}"
                 placeholder="{i18n>productRatingPlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productPrice}" />
             <Input
-                id="o2ProductPrice"
-                value="{path: 'odatav2>Price', type: 'sap.ui.model.type.Float'}"
+                id="price-o2"
+                value="{path: 'product>Price', type: 'sap.ui.model.type.Float'}"
                 placeholder="{i18n>productPricePlaceholder}"
                 required="true" />
         </f:SimpleForm>
