@@ -34,7 +34,7 @@ sap.ui.define([
         async showProductDialog(oEvent) {
             if(this.oProductDialog === undefined || this.oProductDialog === null) {
                 this.oProductDialog = await this.loadFragment({
-                    name: "project1.view.fragments.ProductDialog"
+                    name: "project1.view.fragments.ProductDialogV2"
                 });
             }
 
@@ -69,7 +69,7 @@ sap.ui.define([
 
             const oFormData = oContext.getObject();
 
-            if(!FormValidator.validateFormData(oFormData, this)) return;
+            if(!FormValidator.validateFormData(oFormData, this, "o2")) return;
 
             oModel.submitChanges({
                 success: () => {

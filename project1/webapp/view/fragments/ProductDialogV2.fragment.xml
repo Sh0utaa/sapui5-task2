@@ -3,42 +3,42 @@
         <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
             <Label text="{i18n>productName}" />
             <Input
-                id="o2Name"
+                id="name-o2"
                 value="{product>Name}"
                 placeholder="{i18n>productNamePlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productDescription}" />
             <Input
-                id="o2Description"
+                id="description-o2"
                 value="{product>Description}"
                 placeholder="{i18n>productDescriptionPlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productReleaseDate}" />
             <DatePicker
-                id="o2ReleaseDate"
+                id="releaseDate-o2"
                 dateValue='{product>ReleaseDate}'
                 placeholder="{i18n>productReleaseDatePlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productDiscontinuedDate}" />
             <DatePicker
-                id="o2DiscontinuedDate"
+                id="discontinuedDate-o2"
                 dateValue="{product>DiscontinuedDate}"
                 placeholder="{i18n>productDiscontinuedDatePlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productRating}" />
             <Input
-                id="o2ProductRating"
+                id="rating-o2"
                 value="{path: 'product>Rating', type: 'sap.ui.model.type.Integer'}"
                 placeholder="{i18n>productRatingPlaceholder}"
                 required="true" />
 
             <Label text="{i18n>productPrice}" />
             <Input
-                id="o2ProductPrice"
+                id="price-o2"
                 value="{path: 'product>Price', type: 'sap.ui.model.type.Float'}"
                 placeholder="{i18n>productPricePlaceholder}"
                 required="true" />

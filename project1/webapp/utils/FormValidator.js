@@ -4,18 +4,20 @@ sap.ui.define([
     "use strict";
 
     return {
-        validateFormData(oFormData, oController) {
+        validateFormData(oFormData, oController, sOdataVersion) {
             const iMin = 3;
             const iMax = 50;
 
             // validate empty fields
+            const sSuffix = sOdataVersion;
+
             const oIdObj = {
-                Name: "o2Name",
-                Description: "o2Description",
-                ReleaseDate: "o2ReleaseDate",
-                DiscontinuedDate: "o2DiscontinuedDate",
-                Rating: "o2ProductRating",
-                Price: "o2ProductPrice"
+                Name: `name-${sSuffix}`,
+                Description: `description-${sSuffix}`,
+                ReleaseDate: `releaseDate-${sSuffix}`,
+                DiscontinuedDate: `discontinuedDate-${sSuffix}`,
+                Rating: `rating-${sSuffix}`,
+                Price: `price-${sSuffix}`
             };
 
             const aKeys = Object.keys(oIdObj);
@@ -25,7 +27,7 @@ sap.ui.define([
                 const sProductKey = aKeys[i];
                 const oInput = oController.byId(oIdObj[sProductKey]);
 
-                if(!(sProductKey in oFormData) || oFormData[sProductKey] === "") {
+                if(oFormData[sProductKey] == null || oFormData[sProductKey] === "") {
                     oInput.setValueState("Error");
                     oInput.setValueStateText(oController.getText("productEmptyProductsError"));
 
@@ -52,14 +54,14 @@ sap.ui.define([
                 return false;
             }
 
-            const oReleaseDP = oController.byId("o2ReleaseDate");
+            const oReleaseDP = oController.byId(oIdObj.ReleaseDate);
             const dRelease = new Date(oFormData.ReleaseDate);
             if (!oReleaseDP.isValidValue() || !dRelease) {
                 MessageBox.error(oController.getText("validateDate", [oController.getText("productReleaseDate"), iMin, iMax]));
                 return false;
             }
 
-            const oDiscontinuedDP = oController.byId("o2DiscontinuedDate");
+            const oDiscontinuedDP = oController.byId(oIdObj.DiscontinuedDate);
             const dDiscontinued = new Date(oFormData.DiscontinuedDate);
             if (!oDiscontinuedDP.isValidValue() || !dDiscontinued) {
                 MessageBox.error(oController.getText("validateDate", [oController.getText("productDiscontinuedDate"), iMin, iMax]));

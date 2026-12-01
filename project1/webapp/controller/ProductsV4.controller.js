@@ -37,7 +37,7 @@ sap.ui.define([
         async onCreateProduct() {
             if(this.oProductDialog === undefined || this.oProductDialog === null) {
                 this.oProductDialog = await this.loadFragment({
-                    name: "project1.view.fragments.ProductDialog"
+                    name: "project1.view.fragments.ProductDialogV4"
                 });
             }
 
@@ -59,7 +59,7 @@ sap.ui.define([
         async onEditProduct(oEvent) {
             if(this.oProductDialog === undefined || this.oProductDialog === null) {
                 this.oProductDialog = await this.loadFragment({
-                    name: "project1.view.fragments.ProductDialog"
+                    name: "project1.view.fragments.ProductDialogV4"
                 });
             }
 
@@ -102,7 +102,7 @@ sap.ui.define([
 
             const oFormData = oContext.getObject();
 
-            if(!FormValidator.validateFormData(oFormData, this)) return;
+            if(!FormValidator.validateFormData(oFormData, this, "o4")) return;
 
             try {
                 await oModel.submitBatch("productsGroup");
