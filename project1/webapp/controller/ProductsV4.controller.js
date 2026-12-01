@@ -78,11 +78,14 @@ sap.ui.define([
         },
 
         onProductDialogBeforeClose() {
+            const oModel = this.getModel("odatav4");
             const sMode = this.getModel("view").getProperty("/mode");
 
-            if(sMode === "edit") {
-                if (this._oCreateBinding && this._oCreateBinding.hasPendingChanges()) this._oCreateBinding.resetChanges();
-            } else if (sMode === "create") {
+            if (oModel.hasPendingChanges("productsGroup")) {
+                oModel.resetChanges("productsGroup");
+            }
+
+            if (sMode === "create") {
                 this.oProductDialog.setBindingContext(null, "product");
                 this._oCreateBinding?.destroy();
                 this._oCreateBinding = null;

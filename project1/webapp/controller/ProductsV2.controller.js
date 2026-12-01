@@ -84,8 +84,6 @@ sap.ui.define([
             this.onCancelProduct();
         },
 
-
-
         onDeleteProduct() {
             const oModel = this.getView().getModel("odatav2");
             const oTable = this.byId("odatav2-table");
