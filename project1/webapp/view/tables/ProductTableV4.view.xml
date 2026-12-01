@@ -5,6 +5,7 @@
     <Table 
         id="odatav4-table" 
         mode="MultiSelect" 
+        selectionChange=".onSelectionChange"
         items="{
             path: 'odatav4>/Products',
             parameters: {
@@ -14,7 +15,7 @@
         <headerToolbar>
             <Toolbar>
                 <Button text="{i18n>addRecord}" press="onCreateProduct" />
-                <Button text="{i18n>productDelete}" press="onDeleteProduct" />
+                <Button text="{i18n>productDelete}" press="onDeleteProduct" enabled="{oTableModel>/hasSelected}" />
             </Toolbar>
         </headerToolbar>
         <columns>
