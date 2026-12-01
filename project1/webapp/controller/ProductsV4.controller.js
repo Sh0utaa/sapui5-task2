@@ -43,9 +43,7 @@ sap.ui.define([
             if (this._oCreateBinding.hasPendingChanges()) {
                 this._oCreateBinding.resetChanges();
             }
-        },
-
-        onProductDialogAfterClose() {
+            
             this.oProductDialog.setBindingContext(null, "product");
             this._oCreateBinding?.destroy();
             this._oCreateBinding = null;
