@@ -102,18 +102,20 @@ sap.ui.define([
             const oContext = this.oProductDialog.getBindingContext("product");
             const oTableBinding = this.byId("odatav4-table").getBinding("items");
 
+            const sMode = this.getModel("view").getProperty("/mode");
+
             const oFormData = oContext.getObject();
 
             if(!FormValidator.validateFormData(oFormData, this, "o4")) return;
 
             try {
                 await oModel.submitBatch("productsGroup");
-                MessageToast.show(this.getText("productCreateSuccess"));
+                MessageToast.show(sMode === "edit" ? this.getText("productEditSuccess") : this.getText("productCreateSuccess"));
 
                 oTableBinding.refresh();
             } catch (oError) {
+                MessageBox.error(this.getText(sMode === "edit" ? this.getText("productEditError") : this.getText("productCreateError")));
                 console.error(oError);
-                MessageBox.error(this.getText("productsCreateError"));
             }
 
             this.onCancelProduct();
