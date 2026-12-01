@@ -1,4 +1,9 @@
-<Dialog xmlns="sap.m" xmlns:f="sap.ui.layout.form" beforeClose=".onProductDialogBeforeClose" contentWidth="28rem">
+<Dialog 
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    title="{= ${view>/mode} === 'edit' ? ${i18n>editRecordTitle} : ${i18n>addRecordTitle} }"
+    beforeClose=".onProductDialogBeforeClose" 
+    contentWidth="28rem">
     <content>
         <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
             <Label text="{i18n>productName}" />
