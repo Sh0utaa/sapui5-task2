@@ -15,7 +15,7 @@
         <headerToolbar>
             <Toolbar>
                 <Button text="{i18n>addRecord}" press="showProductDialog" />
-                <Button text="{i18n>productDelete}" press="onDeleteProduct" />
+                <Button text="{i18n>productDelete}" press="onDeleteProduct" enabled="{oTableModel>/hasSelected}" />
             </Toolbar>
         </headerToolbar>
         <columns>

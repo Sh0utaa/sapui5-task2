@@ -1,12 +1,23 @@
 sap.ui.define([
     "project1/controller/BaseController",
     "project1/utils/FormValidator",
+    "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox"
-], (BaseController, FormValidator, MessageToast, MessageBox) => {
+], (BaseController, FormValidator, JSONModel, MessageToast, MessageBox) => {
     "use strict";
 
     return BaseController.extend("project1.controller.ProductsV4", {
+
+        onInit() {
+            const oModel = new JSONModel();
+
+            oModel.setData({
+                hasSelected: false
+            });
+
+            this.byId("odatav4-table").setModel(oModel, "oTableModel");
+        },
 
         _createProductContext(oListBinding) {
             const oContext = oListBinding.create();
