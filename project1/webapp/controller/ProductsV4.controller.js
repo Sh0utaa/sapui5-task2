@@ -14,10 +14,11 @@ sap.ui.define([
             const oModel = new JSONModel();
 
             oModel.setData({
-                hasSelected: false
+                hasSelected: false,
+                mode: null
             });
 
-            this.byId("odatav4-table").setModel(oModel, "oTableModel");
+            this.getView().setModel(oModel, "view");
         },
 
         _createProductContext(oListBinding) {
@@ -41,14 +42,16 @@ sap.ui.define([
             }
 
             const oModel = this.getModel("odatav4");
-            this._oCreateBinding = oModel.bindList("/Products", null, [], [], { $$updateGroupId: "productsGroup"});
+            const oViewModel = this.getModel("view");
 
+            this._oCreateBinding = oModel.bindList("/Products", null, [], [], { $$updateGroupId: "productsGroup"});
             const oContext = this._createProductContext(this._oCreateBinding);
 
             this.oProductDialog.setModel(oModel, "product");
             this.oProductDialog.setBindingContext(oContext, "product");
 
             this.oProductDialog.setTitle(this.getText("addRecordTitle"));
+            oViewModel.setProperty("/mode", "create");
 
             this.oProductDialog.open();
         },
@@ -61,6 +64,7 @@ sap.ui.define([
             }
 
             const oModel = this.getModel("odatav4");
+            const oViewModel = this.getModel("view");
             const oContext = oEvent.getSource().getBindingContext("odatav4");
 
             this.oProductDialog.setTitle(this.getText("editRecordTitle"));
@@ -68,18 +72,23 @@ sap.ui.define([
             this.oProductDialog.setModel(oModel, "product");
             this.oProductDialog.setBindingContext(oContext, "product");
 
+            oViewModel.setProperty("/mode", "edit");
 
             this.oProductDialog.open();
         },
 
         onProductDialogBeforeClose() {
-            if (this._oCreateBinding && this._oCreateBinding.hasPendingChanges()) {
-                this._oCreateBinding.resetChanges();
+            const sMode = this.getModel("view").getProperty("/mode");
+
+            if(sMode === "edit") {
+                if (this._oCreateBinding && this._oCreateBinding.hasPendingChanges()) this._oCreateBinding.resetChanges();
+            } else if (sMode === "create") {
+                this.oProductDialog.setBindingContext(null, "product");
+                this._oCreateBinding?.destroy();
+                this._oCreateBinding = null;
             }
 
-            this.oProductDialog.setBindingContext(null, "product");
-            this._oCreateBinding?.destroy();
-            this._oCreateBinding = null;
+            this.getModel("view").setProperty("/mode", null);
         },
 
         onCancelProduct() {
@@ -128,10 +137,10 @@ sap.ui.define([
         },
 
         onSelectionChange() {
-            const oTable = this.byId("odatav4-table");
-            const bHasSelectedItems = oTable.getSelectedItems().length > 0;
+            const oModel = this.getModel("view");
+            const bHasSelectedItems = oModel.getSelectedItems().length > 0;
 
-            oTable.getModel("oTableModel").setProperty("/hasSelected", bHasSelectedItems);
+            oModel.setProperty("/hasSelected", bHasSelectedItems);
         }
         
     });
