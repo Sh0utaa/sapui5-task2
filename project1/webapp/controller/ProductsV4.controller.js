@@ -2,7 +2,6 @@ sap.ui.define([
     "project1/controller/BaseController",
     "project1/utils/FormValidator",
     "sap/ui/model/json/JSONModel",
-    "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox"
 ], (BaseController, FormValidator, JSONModel, MessageToast, MessageBox) => {
@@ -113,8 +112,8 @@ sap.ui.define([
 
                 oTableBinding.refresh();
             } catch (oError) {
-                MessageBox.error(this.getText("productsCreateError"));
                 console.error(oError);
+                MessageBox.error(this.getText("productsCreateError"));
             }
 
             this.onCancelProduct();
