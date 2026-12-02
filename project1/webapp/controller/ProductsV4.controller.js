@@ -1,9 +1,10 @@
 sap.ui.define([
     "project1/controller/BaseController",
+    "project1/utils/FormValidator",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageToast",
     "sap/m/MessageBox"
-], (BaseController, JSONModel, MessageToast, MessageBox) => {
+], (BaseController, FormValidator, JSONModel, MessageToast, MessageBox) => {
     "use strict";
 
     return BaseController.extend("project1.controller.ProductsV4", {
@@ -16,6 +17,73 @@ sap.ui.define([
             });
 
             this.byId("odatav4-table").setModel(oModel, "oTableModel");
+        },
+
+        _createProductContext(oListBinding) {
+            const oContext = oListBinding.create();
+
+            // doesn't display cancelation related errors
+            oContext.created().catch((oError) => {
+                if(oError.canceled) return;
+
+                console.error(oError);
+            });
+
+            return oContext;
+        },
+
+        async showProductDialog() {
+            if(this.oProductDialog === undefined || this.oProductDialog === null) {
+                this.oProductDialog = await this.loadFragment({
+                    name: "project1.view.fragments.ProductDialog"
+                });
+            }
+
+            const oModel = this.getModel("odatav4");
+            this._oCreateBinding = oModel.bindList("/Products", null, [], [], { $$updateGroupId: "productsGroup"});
+
+            const oContext = this._createProductContext(this._oCreateBinding);
+
+            this.oProductDialog.setModel(oModel, "product");
+            this.oProductDialog.setBindingContext(oContext, "product");
+
+            this.oProductDialog.open();
+        },
+
+        onProductDialogBeforeClose() {
+            if (this._oCreateBinding.hasPendingChanges()) {
+                this._oCreateBinding.resetChanges();
+            }
+            
+            this.oProductDialog.setBindingContext(null, "product");
+            this._oCreateBinding?.destroy();
+            this._oCreateBinding = null;
+        },
+
+        onCancelProduct() {
+            this.oProductDialog.close();
+        },
+
+        async onSaveProduct() {
+            const oModel = this.getModel("odatav4");
+            const oContext = this.oProductDialog.getBindingContext("product");
+            const oTableBinding = this.byId("odatav4-table").getBinding("items");
+
+            const oFormData = oContext.getObject();
+
+            if(!FormValidator.validateFormData(oFormData, this)) return;
+
+            try {
+                await oModel.submitBatch("productsGroup");
+                MessageToast.show(this.getText("productCreateSuccess"));
+
+                oTableBinding.refresh();
+            } catch (oError) {
+                MessageBox.error(this.getText("productsCreateError"));
+                console.error(oError);
+            }
+
+            this.onCancelProduct();
         },
 
         async onDeleteProduct() {
@@ -40,7 +108,7 @@ sap.ui.define([
         onSelectionChange() {
             const oTable = this.byId("odatav4-table");
             const bHasSelectedItems = oTable.getSelectedItems().length > 0;
-
+  
             oTable.getModel("oTableModel").setProperty("/hasSelected", bHasSelectedItems);
         }
     });
